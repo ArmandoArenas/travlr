@@ -3,23 +3,30 @@ const baseNav = {
   news: false, about: false, contact: false
 };
 
-exports.index = (req, res) => 
-  res.render('index',   { layout: 'layouts/layout', title: 'Travlr Getaways', nav: { ...baseNav, home: true } });
+const fs = require('fs');
+const path = require('path');
+
+const trips = JSON.parse(
+  fs.readFileSync(path.join(__dirname, '../../data/trips.json'), 'utf8')
+);
+
+exports.index = (req, res) =>
+  res.render('index', { title: 'Travlr Getaways', nav: { ...baseNav, home: true } });
 
 exports.about = (req, res) =>
-  res.render('about',   { layout: 'layouts/layout', title: 'About - Travlr Getaways', nav: { ...baseNav, about: true } });
+  res.render('about', { title: 'About - Travlr Getaways', nav: { ...baseNav, about: true } });
 
 exports.contact = (req, res) =>
-  res.render('contact', { layout: 'layouts/layout', title: 'Contact - Travlr Getaways', nav: { ...baseNav, contact: true } });
+  res.render('contact', { title: 'Contact - Travlr Getaways', nav: { ...baseNav, contact: true } });
 
 exports.meals = (req, res) =>
-  res.render('meals',   { layout: 'layouts/layout', title: 'Meals - Travlr Getaways', nav: { ...baseNav, meals: true } });
+  res.render('meals', { title: 'Meals - Travlr Getaways', nav: { ...baseNav, meals: true } });
 
 exports.news = (req, res) =>
-  res.render('news',    { layout: 'layouts/layout', title: 'News - Travlr Getaways', nav: { ...baseNav, news: true } });
+  res.render('news', { title: 'News - Travlr Getaways', nav: { ...baseNav, news: true } });
 
 exports.rooms = (req, res) =>
-  res.render('rooms',   { layout: 'layouts/layout', title: 'Rooms - Travlr Getaways', nav: { ...baseNav, rooms: true } });
+  res.render('rooms', { title: 'Rooms - Travlr Getaways', nav: { ...baseNav, rooms: true } });
 
 exports.travel = (req, res) =>
-  res.render('travel',  { layout: 'layouts/layout', title: 'Travel - Travlr Getaways', nav: { ...baseNav, travel: true } });
+  res.render('travel', { title: 'Travlr Getaways', trips });
