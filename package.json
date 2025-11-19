@@ -21,6 +21,7 @@
   "homepage": "https://github.com/ArmandoArenas/travlr#readme",
   "dependencies": {
     "express": "^5.1.0",
-    "hbs": "^4.2.0"
+    "hbs": "^4.2.0",
+    "mongoose": "^8.20.0"
   }
 }
