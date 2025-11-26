@@ -1,32 +1,31 @@
-const baseNav = {
-  home: false, travel: false, rooms: false, meals: false,
-  news: false, about: false, contact: false
+const tripsEndPoint = "http://localhost:3000/api/trips";
+
+const options = {
+  method: 'GET',
+  headers: {
+    Accept: 'application/json'
+  }
 };
 
-const fs = require('fs');
-const path = require('path');
+const travel = async function(req, res, next) {
+    await fetch(tripsEndPoint, options)
+    .then(response => response.json())
+    .then(json => {
+      let message = null;
+      if (!(json instanceof Array)) {
+        message = 'API lookup error';
+        json = [];
+      } else {
+        if (!json.length) {
+          message = 'No trips exist in our database!';
+        }
+      }
 
-const trips = JSON.parse(
-  fs.readFileSync(path.join(__dirname, '../../data/trips.json'), 'utf8')
-);
+      res.render('travel', {title: 'Travlr Getaways', trips: json, message});
+    })
+    .catch(err => res.status(500).send(err.message));
+}
 
-exports.index = (req, res) =>
-  res.render('index', { title: 'Travlr Getaways', nav: { ...baseNav, home: true } });
-
-exports.about = (req, res) =>
-  res.render('about', { title: 'About - Travlr Getaways', nav: { ...baseNav, about: true } });
-
-exports.contact = (req, res) =>
-  res.render('contact', { title: 'Contact - Travlr Getaways', nav: { ...baseNav, contact: true } });
-
-exports.meals = (req, res) =>
-  res.render('meals', { title: 'Meals - Travlr Getaways', nav: { ...baseNav, meals: true } });
-
-exports.news = (req, res) =>
-  res.render('news', { title: 'News - Travlr Getaways', nav: { ...baseNav, news: true } });
-
-exports.rooms = (req, res) =>
-  res.render('rooms', { title: 'Rooms - Travlr Getaways', nav: { ...baseNav, rooms: true } });
-
-exports.travel = (req, res) =>
-  res.render('travel', { title: 'Travlr Getaways', trips });
+module.exports = {
+  travel,
+};
